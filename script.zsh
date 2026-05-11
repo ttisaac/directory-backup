@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env zsh
 set -euo pipefail
 
 ALLOWED_BACKUP_MODES=("full" "incremental" "differential" "mirror")
@@ -99,7 +99,8 @@ schedule_backup() {
       ;;
   esac
 
-  local job="$cron_expr $(realpath "$0") -m $backup_mode -p \"$path\" -d \"$destination\""
+  local job
+  job="$cron_expr $(realpath "$0") -m $backup_mode -p \"$path\" -d \"$destination\""
 
   (crontab -l 2>/dev/null | grep -qF "$job") ||
     (
